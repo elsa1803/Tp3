@@ -1,5 +1,6 @@
 """Gestionnaire de notes : application console."""
 import math
+from notes import ajouter, moyenne
 
 def lire_nombre(message, minimum, maximum):
     """Demande un nombre fini dans l'intervalle autorisé."""
@@ -16,9 +17,15 @@ def main():
     print("Calcul de moyenne - notes sur 20")
     notes = []
     while input("Ajouter une note ? (o/n) : ").lower() == "o":
-        notes.append(lire_nombre("Note : ", 0, 20))
+        matiere = input("Matière : ")
+        note = lire_nombre("Note : ", 0, 20)
+        coefficient = lire_nombre("Coefficient : ", 0.01, 100)
+        try:
+            ajouter(notes, matiere, note, coefficient)
+        except ValueError as erreur:
+            print(erreur)
     if notes:
-        print(f"Moyenne : {sum(notes)/len(notes):.2f}/20")
+        print(f"Moyenne : {moyenne(notes):.2f}/20")
     else:
         print("Aucune note.")
 
